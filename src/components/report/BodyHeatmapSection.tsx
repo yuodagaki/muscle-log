@@ -1,6 +1,7 @@
 import { BODY_PARTS, type BodyPart } from '../../domain/types'
 import { BODY_PART_CATEGORY_COLORS, BODY_PART_LABELS } from '../../domain/constants'
-import { formatCount } from '../../domain/format'
+import { formatCount, roundToInt } from '../../domain/format'
+import { partRatio } from '../../domain/aggregation'
 import { BodyFigure } from '../body-map/BodyFigure'
 
 export function BodyHeatmapSection({
@@ -25,7 +26,7 @@ export function BodyHeatmapSection({
       <ul className="mt-3 space-y-1.5">
         {BODY_PARTS.map((part) => {
           const value = partTotals[part]
-          const ratio = grandTotal > 0 ? Math.round((value / grandTotal) * 100) : 0
+          const ratio = roundToInt(partRatio(value, grandTotal))
           return (
             <li key={part} className="flex items-center justify-between text-sm">
               <span className="flex items-center gap-2 text-slate-700">
