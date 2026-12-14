@@ -6,6 +6,12 @@ import type { SaveStatus } from '../../hooks/useRecordActions'
 
 export type InputMode = 'manual' | 'quick'
 
+function isValidRepsText(text: string): boolean {
+  if (text.trim() === '') return false
+  const parsed = Number(text)
+  return Number.isInteger(parsed) && parsed >= MIN_REPS
+}
+
 export function RecordEntryCard({
   selectedPart,
   dateLabel,
@@ -86,9 +92,8 @@ function ManualEntryForm({
   const [rawText, setRawText] = useState(String(draftReps))
 
   const commitText = (text: string) => {
-    const parsed = Number(text)
-    if (Number.isInteger(parsed) && parsed >= MIN_REPS) {
-      onChangeDraftReps(parsed)
+    if (isValidRepsText(text)) {
+      onChangeDraftReps(Number(text))
     }
   }
 
@@ -98,7 +103,9 @@ function ManualEntryForm({
     setRawText(String(next))
   }
 
-  const isValid = Number.isInteger(draftReps) && draftReps >= MIN_REPS
+  // 入力欄に表示している文字列で判定する。不正な文字列のときdraftRepsは前の有効な値のまま残るため、
+  // draftRepsで判定すると、表示に無い回数で保存できてしまう。
+  const isValid = isValidRepsText(rawText)
 
   return (
     <div>
