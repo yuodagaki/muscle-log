@@ -23,7 +23,7 @@ export function DateSelector({
       >
         ‹
       </button>
-      <div className="relative flex-1">
+      <div className="relative min-w-0 flex-1">
         <input
           type="date"
           value={selectedDate}
@@ -32,7 +32,7 @@ export function DateSelector({
             if (e.target.value) onChange(e.target.value)
           }}
           aria-label="記録する日付"
-          className="h-10 w-full rounded-xl border border-slate-200 px-3 text-center text-sm font-medium text-slate-800"
+          className="h-10 w-full min-w-0 appearance-none rounded-xl border border-slate-200 bg-white px-3 text-center text-sm font-medium text-slate-800 [&::-webkit-date-and-time-value]:text-center"
         />
       </div>
       <button

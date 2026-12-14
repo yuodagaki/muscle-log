@@ -130,7 +130,7 @@ function ManualEntryForm({
             commitText(e.target.value)
           }}
           aria-label="回数"
-          className="h-11 flex-1 rounded-xl border border-slate-200 px-3 text-center text-lg font-semibold text-slate-900"
+          className="h-11 min-w-0 flex-1 rounded-xl border border-slate-200 px-3 text-center text-lg font-semibold text-slate-900"
         />
         <button
           type="button"
