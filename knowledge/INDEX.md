@@ -4,7 +4,7 @@
 全文書のsummary一覧。読むべき文書を選ぶために使う。書き方・ディレクトリの意味は`README.md`を参照。
 `findings/`（未解決の疑問・問題）と`snapshots/`（時点の記録）は載せない。必要なときだけ直接開く。
 
-文書数: 24（うち【例】書き方の例 1。実際の文書を書いたら削除する）
+文書数: 31（うち【例】書き方の例 1。実際の文書を書いたら削除する）
 
 ## ルート
 
@@ -13,7 +13,7 @@
 
 ## business — 業務ルール
 
-- `business/overview.md` — このプロダクトの目的・想定規模・対象ユーザー・主要機能一覧
+- `business/overview.md` — アプリの目的と設計方針、想定規模、利用者、主要機能（記録・人体図・レポート・バックアップ・PWA）の一覧
 
 ## architecture — 技術的な仕組み
 
@@ -39,6 +39,13 @@
 
 ## glossary — 用語集
 
+- `glossary/gojuon-a.md` — 運動日数・運動実施率・1日あたり平均の意味とコード上の名前
+- `glossary/gojuon-ha.md` — 部位・バックアップの意味とコード上の名前
+- `glossary/gojuon-ka.md` — 回数・記録・休息日・書き出しの意味とコード上の名前
+- `glossary/gojuon-ma.md` — 未バックアップの意味とコード上の名前
+- `glossary/gojuon-sa.md` — 集計期間・全件置換・人体図の意味とコード上の名前
+- `glossary/gojuon-ta.md` — 取り込みの意味とコード上の名前
+- `glossary/gojuon-wa.md` — ワンタップの意味とコード上の名前
 - `glossary/index.md` — プロジェクト固有用語の索引ハブ。子ファイルは用語が登場した時点で作る
 
 ## templates — 成果物の形式

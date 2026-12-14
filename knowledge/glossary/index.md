@@ -10,6 +10,13 @@ related:
   - README
   - architecture/overview
   - business/overview
+  - glossary/gojuon-a
+  - glossary/gojuon-ka
+  - glossary/gojuon-sa
+  - glossary/gojuon-ta
+  - glossary/gojuon-ha
+  - glossary/gojuon-ma
+  - glossary/gojuon-wa
 
 tags:
   - glossary
@@ -27,7 +34,17 @@ tags:
 
 ## 索引
 
-まだ子ファイルは無い。`business/`・`architecture/`を書く中で出てきた用語をここに追記していく。
+| ファイル | 用語 |
+|---|---|
+| `glossary/gojuon-a.md` | 運動日数、運動実施率、1日あたり平均 |
+| `glossary/gojuon-ka.md` | 回数、記録、休息日、書き出し |
+| `glossary/gojuon-sa.md` | 集計期間、全件置換、人体図 |
+| `glossary/gojuon-ta.md` | 取り込み |
+| `glossary/gojuon-ha.md` | 部位、バックアップ |
+| `glossary/gojuon-ma.md` | 未バックアップ |
+| `glossary/gojuon-wa.md` | ワンタップ |
+
+`business/`・`architecture/`を書く中で出てきた用語をここに追記していく。
 
 ## 参照
 
