@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AppDataProvider } from '../hooks/AppDataContext'
 import { HomePage } from './HomePage'
@@ -57,6 +57,30 @@ describe('HomePage', () => {
     // 合計は20+10=30回
     const summaryCard = screen.getByText('今日の合計').closest('div') as HTMLElement
     expect(within(summaryCard).getByText('30回')).toBeInTheDocument()
+  })
+
+  it('keeps the manual input value after a successful add, so the next add saves the value shown in the input', async () => {
+    const user = userEvent.setup()
+    renderHome()
+
+    await user.click(await screen.findByRole('button', { name: '+5' }))
+    const input = screen.getByLabelText('回数') as HTMLInputElement
+    expect(input.value).toBe('25')
+
+    await user.click(screen.getByRole('button', { name: '記録を追加' }))
+    const list = await screen.findByRole('list')
+    await waitFor(() => expect(within(list).getAllByRole('listitem')).toHaveLength(1))
+
+    // 記録後も入力値は維持される
+    expect(input.value).toBe('25')
+
+    await user.click(screen.getByRole('button', { name: '記録を追加' }))
+    await waitFor(() => expect(within(list).getAllByRole('listitem')).toHaveLength(2))
+
+    // 2件とも入力欄に表示されていた25回で保存される
+    for (const item of within(list).getAllByRole('listitem')) {
+      expect(within(item).getByText('25回')).toBeInTheDocument()
+    }
   })
 
   it('shows a save failure message instead of a success state when the write fails', async () => {

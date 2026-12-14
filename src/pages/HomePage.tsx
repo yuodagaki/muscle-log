@@ -45,9 +45,10 @@ export function HomePage({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
   const isPastSelection = selectedDate !== todayLocalDate
   const dateLabel = isPastSelection ? `${selectedDate}（選択日）` : '今日'
 
-  const handleManualSubmit = async () => {
-    const ok = await actions.add({ date: selectedDate, part: selectedPart, reps: draftReps })
-    if (ok) setDraftReps(DEFAULT_DRAFT_REPS)
+  // 記録後も入力値は維持する（同じ回数を続けて記録しやすくするため）。
+  // 入力欄の表示はManualEntryFormが持つため、ここでdraftRepsだけを変えると表示と保存値がずれる。
+  const handleManualSubmit = () => {
+    void actions.add({ date: selectedDate, part: selectedPart, reps: draftReps })
   }
 
   const handleQuickAdd = (reps: number) => {
