@@ -1,0 +1,52 @@
+<!-- このファイルは scripts/generate-index.mjs が生成する。手で編集しない -->
+# knowledge INDEX
+
+全文書のsummary一覧。読むべき文書を選ぶために使う。書き方・ディレクトリの意味は`README.md`を参照。
+`findings/`（未解決の疑問・問題）と`snapshots/`（時点の記録）は載せない。必要なときだけ直接開く。
+
+文書数: 24（うち【例】書き方の例 1。実際の文書を書いたら削除する）
+
+## ルート
+
+- `README.md` — knowledgeの各ディレクトリの役割、frontmatterとsummaryの書き方、実装の参照の書き方、編集後の手順
+- `roadmap.md` — このプロジェクトのknowledgeをどの順番・粒度で埋めていくかの計画と、運用に入ってからの記録
+
+## business — 業務ルール
+
+- `business/overview.md` — このプロダクトの目的・想定規模・対象ユーザー・主要機能一覧
+
+## architecture — 技術的な仕組み
+
+- `architecture/overview.md` — 技術スタックと層の構成、実装時の規約の要約。詳細は各ドメインの architecture/<domain>.md へ
+
+## adr — 設計判断
+
+- `adr/_example-pagination-cursor-based.md` — 【例】書き方の見本。更新の多い一覧でページの重複・抜けを防ぐため、カーソル方式のページングを採用した判断
+
+## workflows — 作業手順
+
+- `workflows/branch-strategy.md` — 作業ブランチの切り方・命名規則・マージ先と、その方針にした理由
+- `workflows/bugfix.md` — 不具合を失敗するテストで再現してから直し、回帰テストとして残す手順と、修正のときに守ること
+- `workflows/commit.md` — 変更がどのgitリポジトリに属するかを判定し、規約に沿ったメッセージでリポジトリごとにコミットする手順と、しないこと
+- `workflows/feature-development.md` — 新しい機能を追加するときに守る層の構造・データの変更の規約・テスト・使えるskillと自動で走るチェック
+- `workflows/index.md` — 作業手順の索引。AIツールのskillの正本になっているworkflowと、プロジェクト固有の手順の一覧
+- `workflows/investigation.md` — コードを変更せずに仕様・不具合の原因・変更の影響範囲を調べて報告する手順と、レポートの形、findingsへの記録
+- `workflows/knowledge-audit.md` — knowledgeとコードのずれを定期的に見つける点検の手順。lint、記載のないマージ済みPRの仕分け、行番号参照の抜き取り確認、外部参照の確認、findingsの棚卸し、結果の保存
+- `workflows/knowledge-sync.md` — 各ソースの作業ブランチとベースブランチの差分から、knowledgeの更新要否を仕分けて更新案を出す手順。findingsの昇格確認、反映先の目安、承認後の編集
+- `workflows/release.md` — CIで何が走るか、ブランチ運用の実態、本番へのデプロイ手順
+- `workflows/testing.md` — ソースごとのテスト・静的解析・型検査の実行コマンド、テストの構成と置き場所、規約テスト、書くときの落とし穴
+- `workflows/ui-change.md` — 画面の見た目・操作性・レスポンシブ対応を改善する手順。対象と条件の確認、読む文書、確かめ方、守ること
+
+## glossary — 用語集
+
+- `glossary/index.md` — プロジェクト固有用語の索引ハブ。子ファイルは用語が登場した時点で作る
+
+## templates — 成果物の形式
+
+- `templates/adr.md` — adr/に置く設計判断の記録の章立てと、書くとき・書かないときの基準
+- `templates/design-doc.md` — 機能追加の前に書く設計ドキュメントの章立てと、knowledgeの文書との書き方の違い
+- `templates/finding.md` — findings/に置く未解決の疑問・問題の章立てと、ADRへの昇格・削除の基準
+- `templates/issue.md` — バグ報告・機能要望をIssueにするときの型
+- `templates/pr.md` — PR本文に書く内容の型と書くときの注意
+- `templates/review-result.md` — コードレビューの指摘事項を報告するときの1件ごとの項目、並び順、心構え
+- `templates/snapshot-knowledge-audit.md` — snapshots/knowledge-audit/YYYY-MM-DD.mdに保存する定期点検の結果の章立て
