@@ -4,7 +4,7 @@ import { useRecordActions } from '../hooks/useRecordActions'
 import { todayLocalDateString, startOfMonth, isAfter, isBefore } from '../domain/dateUtils'
 import { totalReps, repsByPart } from '../domain/aggregation'
 import { formatCount, formatDateTimeLocal } from '../domain/format'
-import { hasUnbackedChanges } from '../storage/metaRepo'
+import { hasUnbackedChanges, shouldRemindBackup } from '../storage/metaRepo'
 import { DEFAULT_DRAFT_REPS } from '../domain/constants'
 import type { BodyPart } from '../domain/types'
 import { Card, SectionTitle } from '../components/layout/AppShell'
@@ -13,6 +13,7 @@ import { BodyMapSelector } from '../components/body-map/BodyMapSelector'
 import { PartSelector } from '../components/body-map/PartSelector'
 import { RecordEntryCard, type InputMode } from '../components/record-entry/RecordEntryCard'
 import { HistoryList } from '../components/record-entry/HistoryList'
+import { BackupReminderBanner } from '../components/common/BackupReminderBanner'
 import type { Tab } from '../components/layout/BottomNav'
 
 export function HomePage({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
@@ -56,6 +57,7 @@ export function HomePage({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
   }
 
   const unbacked = hasUnbackedChanges(meta)
+  const remindBackup = shouldRemindBackup(meta)
 
   return (
     <div className="space-y-4 pt-2">
@@ -71,6 +73,8 @@ export function HomePage({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
           <p className="text-sm text-red-700">データの読み込みに失敗しました。再読み込みしてください。</p>
         </Card>
       )}
+
+      {remindBackup && <BackupReminderBanner onAction={() => onNavigate('settings')} actionLabel="設定で書き出す →" />}
 
       <div className="grid grid-cols-2 gap-3">
         <Card>

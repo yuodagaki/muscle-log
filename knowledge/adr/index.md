@@ -19,7 +19,7 @@ tags:
 
 ドメインは各ADRの`related`のうち最初の`business/`・`architecture/`の文書名から決めている（無ければ「その他」、`overview`は「横断」）。型は`templates/adr.md`。
 
-ADR数: 2
+ADR数: 3
 
 ## record
 
@@ -32,3 +32,4 @@ ADR数: 2
 | ADR | 判断 | status |
 |---|---|---|
 | [_example-pagination-cursor-based.md](_example-pagination-cursor-based.md) | 【例】（例）一覧のページングはオフセットではなくカーソル方式にした | example |
+| [backup-reminder-after-7-days.md](backup-reminder-after-7-days.md) | 未バックアップの状態表示はすぐ出し、7日経過後にだけリマインドのバナーを出す | stable |
