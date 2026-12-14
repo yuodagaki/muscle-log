@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react'
 import { useAppData } from '../hooks/AppDataContext'
 import { useRecordActions } from '../hooks/useRecordActions'
-import { todayLocalDateString, startOfMonth, isAfter, isBefore } from '../domain/dateUtils'
+import { useTodayLocalDate } from '../hooks/useTodayLocalDate'
+import { startOfMonth, isAfter, isBefore } from '../domain/dateUtils'
 import { totalReps, repsByPart } from '../domain/aggregation'
 import { formatCount, formatDateTimeLocal } from '../domain/format'
 import { hasUnbackedChanges, shouldRemindBackup } from '../storage/metaRepo'
@@ -20,8 +21,16 @@ export function HomePage({ onNavigate }: { onNavigate: (tab: Tab) => void }) {
   const { records, meta, loading, error } = useAppData()
   const actions = useRecordActions()
 
-  const todayLocalDate = useMemo(() => todayLocalDateString(), [])
+  const todayLocalDate = useTodayLocalDate()
   const [selectedDate, setSelectedDate] = useState(todayLocalDate)
+
+  // 日付が変わったとき、それまでの「今日」を選んでいたら新しい今日に合わせる。
+  // 利用者が選んだ過去の日付はそのままにする。
+  const [prevTodayLocalDate, setPrevTodayLocalDate] = useState(todayLocalDate)
+  if (todayLocalDate !== prevTodayLocalDate) {
+    setPrevTodayLocalDate(todayLocalDate)
+    if (selectedDate === prevTodayLocalDate) setSelectedDate(todayLocalDate)
+  }
   const [bodyView, setBodyView] = useState<'front' | 'back'>('front')
   const [selectedPart, setSelectedPart] = useState<BodyPart>('chest')
   const [inputMode, setInputMode] = useState<InputMode>('manual')

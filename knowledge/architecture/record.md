@@ -10,6 +10,7 @@ related:
   - architecture/body-map
   - business/record
   - adr/manual-input-keep-value-after-submit
+  - adr/today-refresh-on-date-change
 
 tags:
   - record
@@ -26,6 +27,7 @@ tags:
 |---|---|
 | 画面と状態（選んだ日付・部位・方式・入力値） | `src/pages/HomePage.tsx` の `HomePage` |
 | 日付の選択 | `src/components/layout/DateSelector.tsx` の `DateSelector` |
+| 今日の日付 | `src/hooks/useTodayLocalDate.ts` の `useTodayLocalDate()` |
 | 入力（2つの方式） | `src/components/record-entry/RecordEntryCard.tsx` の `RecordEntryCard`（中に `ManualEntryForm`・`QuickAddButtons`） |
 | 履歴と編集・削除 | `src/components/record-entry/HistoryList.tsx` の `HistoryList`・`HistoryItem` |
 | 保存結果の表示 | `src/components/common/SaveStatusInline.tsx`、削除の確認は `src/components/common/ConfirmDialog.tsx` |
@@ -50,7 +52,7 @@ tags:
 
 ## 状態の持ち方の注意
 
-- 今日の日付（`todayLocalDate`）は `HomePage` の初回描画時に1回だけ決める。画面を開いたまま日付が変わったときの扱いは未確認（`findings/today-fixed-at-mount.md`）
+- 今日の日付（`todayLocalDate`）は `useTodayLocalDate()` で決め、0時と画面の復帰で取り直す。日付が変わったら、選択日が前回の今日のときだけ新しい今日に合わせる（`HomePage` が前回の今日を状態に持ち、描画中に比べる）。理由は `adr/today-refresh-on-date-change.md`
 - 「入力して記録」の入力欄の文字列は `ManualEntryForm` が、保存に使う回数は `HomePage` の `draftReps` が別々に持つ。「記録を追加」を押せるかは `isValidRepsText()` で表示の文字列から判定し、記録後も値は戻さない。`HomePage` の側から `draftReps` を変えると表示とずれるので注意（`adr/manual-input-keep-value-after-submit.md`）
 
 ## テスト

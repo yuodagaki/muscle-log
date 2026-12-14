@@ -10,6 +10,7 @@ related:
   - business/body-map
   - architecture/record
   - adr/manual-input-keep-value-after-submit
+  - adr/today-refresh-on-date-change
   - glossary/gojuon-ka
   - glossary/gojuon-wa
 
@@ -33,6 +34,7 @@ tags:
 - 既定は今日。前の日・次の日のボタン、日付の入力欄、「今日」に戻るボタンで選ぶ
 - 未来の日は選べない（次の日のボタンは今日で止まり、入力欄も今日まで）
 - 過去の日を選ぶと、表示が「今日」から「<日付>（選択日）」に変わり、その日に記録が付く
+- 画面を開いたまま日付が変わったら（裏から戻ったときを含む）、今日を選んでいれば新しい今日に移る。過去の日を選んでいればそのまま（`adr/today-refresh-on-date-change.md`）
 
 ## 記録を追加する
 

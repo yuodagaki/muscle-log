@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useAppData } from '../hooks/AppDataContext'
-import { todayLocalDateString } from '../domain/dateUtils'
+import { useTodayLocalDate } from '../hooks/useTodayLocalDate'
 import {
   exerciseRate,
   filterRecordsInRange,
@@ -25,7 +25,7 @@ import { ContinuityCalendar } from '../components/report/ContinuityCalendar'
 
 export function ReportPage() {
   const { records, loading, error } = useAppData()
-  const todayLocalDate = useMemo(() => todayLocalDateString(), [])
+  const todayLocalDate = useTodayLocalDate()
 
   const [selectedPeriod, setSelectedPeriod] = useState<ReportPeriodKey>('week')
   const [granularity, setGranularity] = useState<ChartGranularity>('day')

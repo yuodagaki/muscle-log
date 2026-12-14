@@ -38,7 +38,7 @@ tags:
 ## 呼び出しの流れ
 
 1. `ReportPage` が `useAppData()` から記録の全件を受け取る
-2. `resolvePeriodRange()` で期間を決め、`filterRecordsInRange()` で期間内の記録に絞る
+2. `resolvePeriodRange()` で期間を決め、`filterRecordsInRange()` で期間内の記録に絞る。期間の終わりになる今日は `useTodayLocalDate()`（`src/hooks/useTodayLocalDate.ts`）で決め、日付が変わると取り直す（`adr/today-refresh-on-date-change.md`）
 3. 期間内の記録から、合計・日数・割合・部位別・ヒートマップの値を計算する
 4. 推移だけは全件と期間を `seriesForGranularity()` に渡し、関数の中で期間に絞る
 
