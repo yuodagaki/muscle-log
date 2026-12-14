@@ -69,6 +69,7 @@ tags:
 - 部位は6つの固定コード（`BODY_PARTS`）。左右は分けない
 - DB スキーマ（`src/storage/db.ts`）を変えるときは、既存の `version()` を書き換えず新しい version を足す。利用者の端末に保存済みのデータがあるため
 - 記録データを Service Worker のキャッシュや外部サービスへ送らない
+- 入力欄（特に `type="date"`・`type="number"`）を `flex-1` で横に並べるときは `min-w-0` を付ける。iPhone Safari では入力欄が中身に応じた最小幅より縮まず、隣のボタンを画面の外へ押し出すため。`type="date"` は幅の指定が効くよう `appearance-none` も付ける（`src/components/layout/DateSelector.tsx` の `DateSelector`）。jsdom のテストでは見つからないので、実機で確かめる
 
 ## 主要ドメイン
 
