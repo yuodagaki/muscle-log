@@ -11,7 +11,7 @@
       "path": "..",
       "baseBranch": "main",
       "pathPrefixes": ["src/", "public/"],
-      "prDetection": "squash"
+      "prDetection": "merge-commit"
     }
   ]
 }
