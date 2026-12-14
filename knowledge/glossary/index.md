@@ -36,9 +36,9 @@ tags:
 
 | ファイル | 用語 |
 |---|---|
-| `glossary/gojuon-a.md` | 運動日数、運動実施率、1日あたり平均 |
+| `glossary/gojuon-a.md` | 運動日数、運動実施率、1日あたり平均、入力して記録 |
 | `glossary/gojuon-ka.md` | 回数、記録、休息日、書き出し |
-| `glossary/gojuon-sa.md` | 集計期間、全件置換、人体図 |
+| `glossary/gojuon-sa.md` | 集計期間、全件置換、人体図、選択日 |
 | `glossary/gojuon-ta.md` | 取り込み |
 | `glossary/gojuon-ha.md` | 部位、バックアップ |
 | `glossary/gojuon-ma.md` | 未バックアップ |

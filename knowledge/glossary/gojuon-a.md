@@ -4,7 +4,7 @@ title: 用語（あ行）
 category: glossary
 status: draft
 
-summary: 運動日数・運動実施率・1日あたり平均の意味とコード上の名前
+summary: 運動日数・運動実施率・1日あたり平均・入力して記録の意味とコード上の名前
 related:
   - glossary/index
 
@@ -30,3 +30,9 @@ tags:
 - 意味: 総回数 ÷ 期間の全暦日数（休息日を含む）。運動した日だけで割らない
 - コード: `src/domain/aggregation.ts` の `averagePerDay()`
 - 使わない言い方: 「運動日あたり平均」（分母が違う別の指標になるため）
+
+## 入力して記録
+
+- 意味: 回数を入力欄で決めてから「記録を追加」で保存する方式。もう一方は「ワンタップ」（わ行）
+- コード: `InputMode` の `manual`（`src/components/record-entry/RecordEntryCard.tsx`）、`ManualEntryForm`
+- 表記ゆれ: 手入力、数値入力
