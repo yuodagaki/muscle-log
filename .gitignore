@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 
 knowledge-base-template/
+
+# 動作確認用のスクリーンショット
+スクリーンショット*.png
