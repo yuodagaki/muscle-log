@@ -1,5 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { AppDataProvider } from '../hooks/AppDataContext'
 import { HomePage } from './HomePage'
@@ -137,5 +137,44 @@ describe('HomePage', () => {
 
     expect(await screen.findByText('バックアップ後に記録が変更されています。')).toBeInTheDocument()
     expect(screen.queryByText(/最後のバックアップ確認から7日以上/)).not.toBeInTheDocument()
+  })
+
+  it('moves the selected date to the new day when the page becomes visible after midnight and "today" was selected', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 14, 22, 0, 0))
+    renderHome()
+
+    const dateInput = (await screen.findByLabelText('記録する日付')) as HTMLInputElement
+    expect(dateInput.value).toBe('2026-12-14')
+
+    vi.setSystemTime(new Date(2026, 11, 15, 7, 0, 0))
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+
+    await waitFor(() => expect(dateInput.value).toBe('2026-12-15'))
+    expect(dateInput.max).toBe('2026-12-15')
+    expect(screen.getByText('今日の合計')).toBeInTheDocument()
+    vi.useRealTimers()
+  })
+
+  it('keeps a past date the user picked when the day changes', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date(2026, 11, 14, 22, 0, 0))
+    const user = userEvent.setup()
+    renderHome()
+
+    await user.click(await screen.findByRole('button', { name: '前の日' }))
+    const dateInput = screen.getByLabelText('記録する日付') as HTMLInputElement
+    expect(dateInput.value).toBe('2026-12-13')
+
+    vi.setSystemTime(new Date(2026, 11, 15, 7, 0, 0))
+    act(() => {
+      document.dispatchEvent(new Event('visibilitychange'))
+    })
+
+    await waitFor(() => expect(dateInput.max).toBe('2026-12-15'))
+    expect(dateInput.value).toBe('2026-12-13')
+    vi.useRealTimers()
   })
 })
