@@ -17,7 +17,7 @@
 
 ## architecture — 技術的な仕組み
 
-- `architecture/overview.md` — 技術スタックと層の構成、実装時の規約の要約。詳細は各ドメインの architecture/<domain>.md へ
+- `architecture/overview.md` — 技術スタック、層（pages・components・hooks・storage・domain）の責務と依存の向き、データの流れ、実装時の規約の要約
 
 ## adr — 設計判断
 
