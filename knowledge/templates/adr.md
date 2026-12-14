@@ -15,7 +15,7 @@ tags:
 
 # ADR（設計判断の記録）の型
 
-例: `adr/_example-pagination-cursor-based.md`
+例: `adr/manual-input-keep-value-after-submit.md`（findings から昇格した判断）
 
 ## いつ書くか
 
