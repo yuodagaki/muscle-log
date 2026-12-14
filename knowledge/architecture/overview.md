@@ -7,6 +7,7 @@ status: draft
 summary: 技術スタック、層（pages・components・hooks・storage・domain）の責務と依存の向き、データの流れ、実装時の規約の要約
 related:
   - README
+  - architecture/aggregation
   - business/overview
   - glossary/index
   - workflows/index
@@ -73,7 +74,7 @@ tags:
 |---|---|
 | 記録（入力・編集・削除） | 未作成 |
 | 人体図（部位選択・ヒートマップ） | 未作成 |
-| 集計とレポート | 未作成 |
+| 集計とレポート | `architecture/aggregation.md` |
 | バックアップ（書き出し・取り込み） | 未作成 |
 | PWA とオフライン | 未作成 |
 
