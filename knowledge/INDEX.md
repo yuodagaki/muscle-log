@@ -4,7 +4,7 @@
 全文書のsummary一覧。読むべき文書を選ぶために使う。書き方・ディレクトリの意味は`README.md`を参照。
 `findings/`（未解決の疑問・問題）と`snapshots/`（時点の記録）は載せない。必要なときだけ直接開く。
 
-文書数: 31（うち【例】書き方の例 1。実際の文書を書いたら削除する）
+文書数: 33（うち【例】書き方の例 1。実際の文書を書いたら削除する）
 
 ## ルート
 
@@ -13,10 +13,12 @@
 
 ## business — 業務ルール
 
+- `business/aggregation.md` — レポートの集計期間と、総回数・運動日数・1日あたり平均・運動実施率・部位別比率・推移・ヒートマップ・継続カレンダーの定義
 - `business/overview.md` — アプリの目的と設計方針、想定規模、利用者、主要機能（記録・人体図・レポート・バックアップ・PWA）の一覧
 
 ## architecture — 技術的な仕組み
 
+- `architecture/aggregation.md` — 集計の関数（src/domain/aggregation.ts）の構成、レポート画面での呼び出しの流れ、丸めの位置、テストの範囲
 - `architecture/overview.md` — 技術スタック、層（pages・components・hooks・storage・domain）の責務と依存の向き、データの流れ、実装時の規約の要約
 
 ## adr — 設計判断
