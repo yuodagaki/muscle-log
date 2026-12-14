@@ -34,6 +34,7 @@ tags:
 | 割合 | `averagePerDay()`・`exerciseRate()`・`partRatio()`。分母が0以下なら0を返す |
 | 推移 | `seriesForGranularity()` が `dailySeries()`・`weeklySeries()`・`monthlySeries()` に振り分ける。戻り値は `SeriesPoint` の配列 |
 | ヒートマップ | `heatmapIntensities()`。最大の部位を1とした0〜1の値 |
+| 継続カレンダー | `weekContinuityDays()`・`monthContinuityDays()`（日ごとの `ContinuityDay`。運動日・休息日・未来日、月の外は `outside`）、`monthlyContinuityRows()`・`yearlyContinuityRows()`（月ごと・年ごとの `ContinuityRow`。運動日数と日数） |
 
 ## 呼び出しの流れ
 
@@ -54,11 +55,11 @@ tags:
 
 ## 継続カレンダー
 
-`src/components/report/ContinuityCalendar.tsx` の `ContinuityCalendar` が、期間の種類ごとに週・月・年・全期間の表示を組み立てる。運動日の判定（日付の集合）と日数の計算を部品の中で行っていて、domain の関数は日付の列挙など一部だけを使う。
+`src/components/report/ContinuityCalendar.tsx` の `ContinuityCalendar` は表示だけを受け持つ。期間の種類ごとに domain の関数（上の表の「継続カレンダー」）を呼び、今週・今月は日付のマス（`DayGrid`）、今年・全期間は行の一覧（`RowList`）で出す。運動日の判定と、月末・年末・今日での切り取りは domain で行う。
 
 ## テスト
 
-`src/domain/aggregation.test.ts` が、同じ部位の記録の合算、オーバーフロー、休息日を含む平均（仕様の例 500 ÷ 7）、0で割らないこと、各期間の範囲、0件の全期間、推移の0埋めと期間の端の週・月の切り取り、ヒートマップの強度を確かめている。部位別の回数と比率の表示（丸め、総回数0のとき）は `src/components/report/BodyHeatmapSection.test.tsx` が確かめている。継続カレンダーには、テストが無い。
+`src/domain/aggregation.test.ts` が、同じ部位の記録の合算、オーバーフロー、休息日を含む平均（仕様の例 500 ÷ 7）、0で割らないこと、各期間の範囲、0件の全期間、推移の0埋めと期間の端の週・月の切り取り、ヒートマップの強度を確かめている。部位別の回数と比率の表示（丸め、総回数0のとき）は `src/components/report/BodyHeatmapSection.test.tsx` が確かめている。継続カレンダーは、domain の関数の境目（月の外が無い月、うるう年の2月、年をまたぐ全期間）を `src/domain/aggregation.test.ts` が、表示を `src/components/report/ContinuityCalendar.test.tsx` が確かめている。
 
 ## 参照
 
