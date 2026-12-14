@@ -14,6 +14,10 @@ import {
   totalReps,
   weeklySeries,
   workoutDayCount,
+  monthContinuityDays,
+  monthlyContinuityRows,
+  weekContinuityDays,
+  yearlyContinuityRows,
 } from './aggregation'
 import type { WorkoutRecord } from './types'
 
@@ -169,5 +173,48 @@ describe('heatmapIntensities', () => {
     const intensities = heatmapIntensities({ chest: 10, back: 20, shoulders: 0, arms: 0, abs: 0, legs: 0 })
     expect(intensities.back).toBe(1)
     expect(intensities.chest).toBe(0.5)
+  })
+})
+
+describe('continuity calendar', () => {
+  const workout = new Set(['2026-12-14', '2026-12-16'])
+
+  it('weekContinuityDays: 7 days from Monday, future after today', () => {
+    const days = weekContinuityDays({ start: '2026-12-14' }, '2026-12-16', workout)
+    expect(days.map((d) => d.status)).toEqual(['workout', 'rest', 'workout', 'future', 'future', 'future', 'future'])
+    expect(days[6].date).toBe('2026-12-20')
+  })
+
+  it('monthContinuityDays: Monday-start weeks covering the month, outside days marked', () => {
+    // 2027-02 は2月1日が月曜・28日が日曜なので、ちょうど4週で月の外が無い
+    const feb = monthContinuityDays({ start: '2027-02-01' }, '2027-02-28', new Set())
+    expect(feb).toHaveLength(28)
+    expect(feb.some((d) => d.status === 'outside')).toBe(false)
+
+    // 2026-12 は火曜始まり・木曜終わり
+    const dec = monthContinuityDays({ start: '2026-12-01' }, '2026-12-10', workout)
+    expect(dec[0]).toEqual({ date: '2026-11-30', status: 'outside' })
+    expect(dec[dec.length - 1]).toEqual({ date: '2027-01-03', status: 'outside' })
+    expect(dec.find((d) => d.date === '2026-12-14')?.status).toBe('future')
+  })
+
+  it('monthlyContinuityRows: months from January to today, with Feb 29 in a leap year', () => {
+    const rows = monthlyContinuityRows('2028-03-05', new Set(['2028-02-29', '2028-03-01']))
+    expect(rows).toEqual([
+      { key: 1, totalDays: 31, workoutDayCount: 0 },
+      { key: 2, totalDays: 29, workoutDayCount: 1 },
+      { key: 3, totalDays: 5, workoutDayCount: 1 },
+    ])
+    expect(monthlyContinuityRows('2027-02-28', new Set())[1].totalDays).toBe(28)
+  })
+
+  it('yearlyContinuityRows: clips the first and last year, full years in between', () => {
+    const rows = yearlyContinuityRows({ start: '2025-12-30', end: '2028-01-02' }, new Set(['2025-12-31', '2026-06-01']))
+    expect(rows).toEqual([
+      { key: 2025, totalDays: 2, workoutDayCount: 1 },
+      { key: 2026, totalDays: 365, workoutDayCount: 1 },
+      { key: 2027, totalDays: 365, workoutDayCount: 0 },
+      { key: 2028, totalDays: 2, workoutDayCount: 0 },
+    ])
   })
 })

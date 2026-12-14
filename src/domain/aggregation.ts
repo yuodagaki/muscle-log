@@ -3,10 +3,12 @@ import {
   addDays,
   compareDateStrings,
   daysBetweenInclusive,
+  endOfMonth,
   enumerateDates,
   isAfter,
   isBefore,
   monthKey,
+  parseDateString,
   startOfMonth,
   startOfWeekMonday,
   startOfYear,
@@ -188,4 +190,62 @@ export function heatmapIntensities(partTotals: Record<BodyPart, number>): Record
     result[part] = partTotals[part] / max
   }
   return result
+}
+
+// ---- 継続カレンダー -------------------------------------------------------
+
+export type ContinuityDayStatus = 'workout' | 'rest' | 'future' | 'outside'
+export type ContinuityDay = { date: string; status: ContinuityDayStatus }
+export type ContinuityRow = { key: number; totalDays: number; workoutDayCount: number }
+
+/** 1日の状態。今日より後は未来日、記録があれば運動日、無ければ休息日。 */
+function continuityDayStatus(date: string, today: string, workoutDates: Set<string>): ContinuityDayStatus {
+  if (isAfter(date, today)) return 'future'
+  return workoutDates.has(date) ? 'workout' : 'rest'
+}
+
+function countWorkoutDays(start: string, end: string, workoutDates: Set<string>): number {
+  return enumerateDates(start, end).filter((d) => workoutDates.has(d)).length
+}
+
+/** 今週: 期間の開始日（月曜）から7日分。 */
+export function weekContinuityDays(range: { start: string }, today: string, workoutDates: Set<string>): ContinuityDay[] {
+  return enumerateDates(range.start, addDays(range.start, 6)).map((date) => ({
+    date,
+    status: continuityDayStatus(date, today, workoutDates),
+  }))
+}
+
+/** 今月: 月の全日を月曜始まりの週で並べる。月の外の日は outside。 */
+export function monthContinuityDays(range: { start: string }, today: string, workoutDates: Set<string>): ContinuityDay[] {
+  const monthStart = range.start
+  const monthEnd = endOfMonth(monthStart)
+  const calendarStart = startOfWeekMonday(monthStart)
+  const calendarEnd = addDays(startOfWeekMonday(monthEnd), 6)
+  return enumerateDates(calendarStart, calendarEnd).map((date) => ({
+    date,
+    status:
+      isBefore(date, monthStart) || isAfter(date, monthEnd) ? 'outside' : continuityDayStatus(date, today, workoutDates),
+  }))
+}
+
+/** 今年: 1月から今月までの月ごとの運動日数と日数（今月は今日まで）。key は月（1〜12）。 */
+export function monthlyContinuityRows(today: string, workoutDates: Set<string>): ContinuityRow[] {
+  const { year, month: currentMonth } = parseDateString(today)
+  return Array.from({ length: currentMonth }, (_, i) => i + 1).map((month) => {
+    const start = `${year}-${String(month).padStart(2, '0')}-01`
+    const end = month === currentMonth ? today : endOfMonth(start)
+    return { key: month, totalDays: daysBetweenInclusive(start, end), workoutDayCount: countWorkoutDays(start, end, workoutDates) }
+  })
+}
+
+/** 全期間: 年ごとの運動日数と日数（最初と最後の年は期間内だけ）。key は年。 */
+export function yearlyContinuityRows(range: { start: string; end: string }, workoutDates: Set<string>): ContinuityRow[] {
+  const startYear = parseDateString(range.start).year
+  const endYear = parseDateString(range.end).year
+  return Array.from({ length: endYear - startYear + 1 }, (_, i) => startYear + i).map((year) => {
+    const start = year === startYear ? range.start : `${year}-01-01`
+    const end = year === endYear ? range.end : `${year}-12-31`
+    return { key: year, totalDays: daysBetweenInclusive(start, end), workoutDayCount: countWorkoutDays(start, end, workoutDates) }
+  })
 }
