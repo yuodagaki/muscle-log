@@ -83,6 +83,22 @@ describe('HomePage', () => {
     }
   })
 
+  it.each([
+    ['empty', ''],
+    ['zero', '0'],
+    ['negative', '-3'],
+    ['decimal', '1.5'],
+  ])('disables manual add when the input shows an invalid value (%s), instead of saving the previous valid value', async (_label, text) => {
+    const user = userEvent.setup()
+    renderHome()
+
+    const input = (await screen.findByLabelText('回数')) as HTMLInputElement
+    await user.clear(input)
+    if (text) await user.type(input, text)
+
+    expect(screen.getByRole('button', { name: '記録を追加' })).toBeDisabled()
+  })
+
   it('shows a save failure message instead of a success state when the write fails', async () => {
     const user = userEvent.setup()
     const originalAdd = db.records.add.bind(db.records)
