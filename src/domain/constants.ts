@@ -40,3 +40,6 @@ export const REPORT_PERIOD_LABELS: Record<ReportPeriodKey, string> = {
   year: '今年',
   all: '全期間',
 }
+
+/** 最終バックアップ確認からこの日数以上たち、その後に変更があればリマインドを出す（SETTINGS_UI.md 6、暫定）。 */
+export const BACKUP_REMINDER_DAYS = 7

@@ -1,16 +1,18 @@
 import { useAppData } from '../hooks/AppDataContext'
-import { hasUnbackedChanges } from '../storage/metaRepo'
+import { hasUnbackedChanges, shouldRemindBackup } from '../storage/metaRepo'
 import { formatDateTimeLocal } from '../domain/format'
 import { Card, SectionTitle } from '../components/layout/AppShell'
 import { ExportSection } from '../components/settings/ExportSection'
 import { ImportSection } from '../components/settings/ImportSection'
 import { PwaInstallGuide } from '../components/settings/PwaInstallGuide'
+import { BackupReminderBanner } from '../components/common/BackupReminderBanner'
 
 const APP_VERSION = '0.1.0'
 
 export function SettingsPage() {
   const { records, meta, loading, error } = useAppData()
   const unbacked = hasUnbackedChanges(meta)
+  const remindBackup = shouldRemindBackup(meta)
 
   return (
     <div className="space-y-4 pt-2">
@@ -18,6 +20,8 @@ export function SettingsPage() {
         <h1 className="text-lg font-bold text-slate-900">Muscle Log</h1>
         <p className="text-sm text-slate-500">設定</p>
       </header>
+
+      {remindBackup && <BackupReminderBanner />}
 
       <Card>
         <SectionTitle>データの状態</SectionTitle>

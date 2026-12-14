@@ -113,4 +113,29 @@ describe('HomePage', () => {
 
     db.records.add = originalAdd
   })
+
+  it('shows the backup reminder banner when 7+ days have passed since the last confirmation and records changed after it', async () => {
+    await db.meta.put({
+      id: 1,
+      revision: 5,
+      lastBackupConfirmedAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString(),
+      lastBackupRevision: 3,
+    })
+    renderHome()
+
+    expect(await screen.findByText(/最後のバックアップ確認から7日以上/)).toBeInTheDocument()
+  })
+
+  it('does not show the backup reminder banner within 7 days, while still showing the unbacked status', async () => {
+    await db.meta.put({
+      id: 1,
+      revision: 5,
+      lastBackupConfirmedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+      lastBackupRevision: 3,
+    })
+    renderHome()
+
+    expect(await screen.findByText('バックアップ後に記録が変更されています。')).toBeInTheDocument()
+    expect(screen.queryByText(/最後のバックアップ確認から7日以上/)).not.toBeInTheDocument()
+  })
 })
