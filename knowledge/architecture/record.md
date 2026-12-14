@@ -9,6 +9,7 @@ related:
   - architecture/overview
   - architecture/body-map
   - business/record
+  - adr/manual-input-keep-value-after-submit
 
 tags:
   - record
@@ -50,11 +51,11 @@ tags:
 ## 状態の持ち方の注意
 
 - 今日の日付（`todayLocalDate`）は `HomePage` の初回描画時に1回だけ決める。画面を開いたまま日付が変わったときの扱いは未確認（`findings/today-fixed-at-mount.md`）
-- 「入力して記録」の入力欄の文字列は `ManualEntryForm` が自前で持ち、`HomePage` の `draftReps` とは別。記録後に `draftReps` だけが20に戻り、表示が追いつかない（`findings/manual-input-not-reset-after-submit.md`）
+- 「入力して記録」の入力欄の文字列は `ManualEntryForm` が、保存に使う回数は `HomePage` の `draftReps` が別々に持つ。「記録を追加」を押せるかは `isValidRepsText()` で表示の文字列から判定し、記録後も値は戻さない。`HomePage` の側から `draftReps` を変えると表示とずれるので注意（`adr/manual-input-keep-value-after-submit.md`）
 
 ## テスト
 
-- `src/pages/HomePage.test.tsx`: 入力して記録で1件追加されること、ワンタップが別の1件になり同じ日・部位の合計が合算されること、保存に失敗したとき成功の表示を出さないこと
+- `src/pages/HomePage.test.tsx`: 入力して記録で1件追加されること、ワンタップが別の1件になり同じ日・部位の合計が合算されること、保存に失敗したとき成功の表示を出さないこと、記録後も入力値が残り表示どおりの回数で保存されること、入力欄が空・0・負の数・小数のとき「記録を追加」を押せないこと
 - `src/storage/recordsRepo.test.ts`: 追加・編集・削除と、不正な入力の拒否、`revision` の増加
 - 履歴の編集・削除の画面の操作には、テストが無い
 

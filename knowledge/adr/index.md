@@ -19,7 +19,13 @@ tags:
 
 ドメインは各ADRの`related`のうち最初の`business/`・`architecture/`の文書名から決めている（無ければ「その他」、`overview`は「横断」）。型は`templates/adr.md`。
 
-ADR数: 1
+ADR数: 2
+
+## record
+
+| ADR | 判断 | status |
+|---|---|---|
+| [manual-input-keep-value-after-submit.md](manual-input-keep-value-after-submit.md) | 入力して記録の回数は記録後も維持し、記録できるかは入力欄の表示で判定する | stable |
 
 ## 横断
 
