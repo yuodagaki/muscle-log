@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "knowledge.config.schema.json",
+  "title": "knowledge.config.json",
+  "description": "knowledgeの実装（ソースコード）の場所とルールの値。検証の正本は scripts/lib.mjs の loadConfig() で、このスキーマはエディタの補完用",
+  "type": "object",
+  "required": ["version"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": {
+      "description": "設定の形式のバージョン",
+      "const": 1
+    },
+    "language": {
+      "description": "生成物の文言の言語",
+      "enum": ["ja"],
+      "default": "ja"
+    },
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "summaryMaxLength": {
+          "description": "summaryの上限の字数（lintで使う）",
+          "type": "integer",
+          "minimum": 1,
+          "default": 100
+        }
+      }
+    },
+    "sources": {
+      "description": "実装（ソースコード）の置き場所。まだ無ければ空でよい",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["name", "path", "baseBranch"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "論理名。文書内の前置き（backend:app/...）とAIツール側の設定のキーになる",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "path": {
+            "description": "knowledgeのディレクトリからの相対パス（絶対パスも可）。手元だけ違うなら knowledge.config.local.json で上書きする",
+            "type": "string",
+            "minLength": 1
+          },
+          "baseBranch": {
+            "description": "作業ブランチの分岐元でありマージ先",
+            "type": "string",
+            "minLength": 1
+          },
+          "pathPrefixes": {
+            "description": "本文中のこの先頭部分を持つパスを実装パスとみなし、存在をlintで確かめる",
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 },
+            "default": []
+          },
+          "prDetection": {
+            "description": "マージ済みPRの見つけ方",
+            "enum": ["merge-commit", "squash"],
+            "default": "merge-commit"
+          },
+          "prPattern": {
+            "description": "PRの見つけ方を独自に書く正規表現（件名と本文に当てる）。名前付きグループ (?<number>...) が必須、(?<branch>...) は任意",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "externals": {
+      "description": "どのソースにも属さず、本文から参照するファイル・ディレクトリ。本文では ext:<name> と書く",
+      "type": "array",
+      "default": [],
+      "items": {
+        "type": "object",
+        "required": ["name", "path", "purpose"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "description": "本文で使う名前（ext:api-spec の api-spec）",
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "path": {
+            "description": "knowledgeのディレクトリからの相対パス。手元だけ違うなら knowledge.config.local.json で上書きする",
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "description": "何のためのものか。INDEXに載り、定期点検で中身と合っているかを見る",
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

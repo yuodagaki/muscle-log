@@ -1,0 +1,17 @@
+{
+  "$schema": "./scripts/knowledge.config.schema.json",
+  "version": 1,
+  "language": "ja",
+  "rules": {
+    "summaryMaxLength": 100
+  },
+  "sources": [
+    {
+      "name": "app",
+      "path": "..",
+      "baseBranch": "main",
+      "pathPrefixes": ["src/", "public/"],
+      "prDetection": "squash"
+    }
+  ]
+}

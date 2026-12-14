@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "checks": {
+    "app": {
+      "format": [],
+      "verify": [
+        { "when": ["src/**/*.{ts,tsx}", "tsconfig*.json", "package-lock.json"], "run": "npx --no-install tsc -b --noEmit --pretty false" },
+        { "when": ["src/**/*.{ts,tsx,js,jsx}"], "run": "npx --no-install oxlint {files}" },
+        { "when": ["src/**/*.{ts,tsx}", "package-lock.json"], "run": "npx --no-install vitest run" }
+      ]
+    }
+  },
+  "protectedPaths": {
+    "app": {
+      "generated": ["dist/**"]
+    }
+  },
+  "stopHook": {
+    "tailLines": 40,
+    "timeoutSec": 300
+  }
+}
