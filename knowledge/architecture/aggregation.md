@@ -50,7 +50,7 @@ tags:
 
 - 1日あたり平均: `ReportPage` で `roundToInt()`（`src/domain/format.ts`）
 - 運動実施率: `ReportPage` で `roundToOneDecimal()`
-- 部位別の比率: `src/components/report/BodyHeatmapSection.tsx` の中で直接計算して `Math.round()` している。domain の `partRatio()` は、今は画面から使われていない
+- 部位別の比率: `src/components/report/BodyHeatmapSection.tsx` の `BodyHeatmapSection` で `partRatio()` を呼び、`roundToInt()` で丸める
 
 ## 継続カレンダー
 
@@ -58,7 +58,7 @@ tags:
 
 ## テスト
 
-`src/domain/aggregation.test.ts` が、同じ部位の記録の合算、オーバーフロー、休息日を含む平均（仕様の例 500 ÷ 7）、0で割らないこと、各期間の範囲、0件の全期間、推移の0埋めと期間の端の週・月の切り取り、ヒートマップの強度を確かめている。継続カレンダーと部位別の比率の表示には、テストが無い。
+`src/domain/aggregation.test.ts` が、同じ部位の記録の合算、オーバーフロー、休息日を含む平均（仕様の例 500 ÷ 7）、0で割らないこと、各期間の範囲、0件の全期間、推移の0埋めと期間の端の週・月の切り取り、ヒートマップの強度を確かめている。部位別の回数と比率の表示（丸め、総回数0のとき）は `src/components/report/BodyHeatmapSection.test.tsx` が確かめている。継続カレンダーには、テストが無い。
 
 ## 参照
 
