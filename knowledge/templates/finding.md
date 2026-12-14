@@ -15,7 +15,7 @@ tags:
 
 # findings（未解決の疑問・問題）の型
 
-例: `findings/_example-export-timezone-mismatch.md`
+例: `findings/` にある実際のファイル。対応済みのものは `adr/` に昇格した判断（`adr/backup-reminder-after-7-days.md` など）の「背景」も参考になる
 
 運用ルール（孤立させる・INDEXに載せない・statusの値）は`README.md`の「findingsの運用ルール」。
 
