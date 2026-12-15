@@ -4,7 +4,7 @@
 全文書のsummary一覧。読むべき文書を選ぶために使う。書き方・ディレクトリの意味は`README.md`を参照。
 `findings/`（未解決の疑問・問題）と`snapshots/`（時点の記録）は載せない。必要なときだけ直接開く。
 
-文書数: 42
+文書数: 45
 
 ## ルート
 
@@ -25,8 +25,11 @@
 - `architecture/aggregation.md` — 集計の関数（src/domain/aggregation.ts）の構成、レポート画面での呼び出しの流れ、丸めの位置、テストの範囲
 - `architecture/backup.md` — 書き出し（スナップショット・JSON生成・ダウンロード・保存の確認）と取り込み（検証・プレビュー・全件置換）の流れ、revisionでの未バックアップ判定、テストの範囲
 - `architecture/body-map.md` — 人体図SVGの構造（当たり判定のパス）、BodyFigureでの読み込み・イベント・配色の後付け、選択とヒートマップの2つのモード
+- `architecture/dates.md` — 記録日はローカル暦日のYYYY-MM-DD文字列、日数は暦日の番号で数える、作成・更新日時はUTCのISO 8601、「今日」の取り直しの規約
 - `architecture/overview.md` — 技術スタック、層（pages・components・hooks・storage・domain）の責務と依存の向き、データの流れ、実装時の規約の要約
+- `architecture/pwa.md` — vite-plugin-pwaによるService Workerとmanifest、公開パスとの関係、オフラインで動く範囲、ホーム画面への追加の案内、更新の反映の未確認事項
 - `architecture/record.md` — 記録の追加・編集・削除の流れ（HomePage・useRecordActions・recordsRepo）、保存ロック、検証の位置、テストの範囲
+- `architecture/storage.md` — Dexieで定義するrecords・metaの2テーブル、revisionによる変更の追跡、スキーマを変えるときの規約（versionを足す・書き換えない）
 
 ## adr — 設計判断
 
@@ -36,7 +39,7 @@
 
 ## workflows — 作業手順
 
-- `workflows/branch-strategy.md` — 作業ブランチの切り方・命名規則・マージ先と、その方針にした理由
+- `workflows/branch-strategy.md` — mainから変更1つにつき作業ブランチを切ってPRでマージする方針、prefixの命名規則、その方針にした理由
 - `workflows/bugfix.md` — 不具合を失敗するテストで再現してから直し、回帰テストとして残す手順と、修正のときに守ること
 - `workflows/commit.md` — 変更がどのgitリポジトリに属するかを判定し、規約に沿ったメッセージでリポジトリごとにコミットする手順と、しないこと
 - `workflows/feature-development.md` — 新しい機能を追加するときに守る層の構造・データの変更の規約・テスト・使えるskillと自動で走るチェック
@@ -44,8 +47,8 @@
 - `workflows/investigation.md` — コードを変更せずに仕様・不具合の原因・変更の影響範囲を調べて報告する手順と、レポートの形、findingsへの記録
 - `workflows/knowledge-audit.md` — knowledgeとコードのずれを定期的に見つける点検の手順。lint、記載のないマージ済みPRの仕分け、行番号参照の抜き取り確認、外部参照の確認、findingsの棚卸し、結果の保存
 - `workflows/knowledge-sync.md` — 各ソースの作業ブランチとベースブランチの差分から、knowledgeの更新要否を仕分けて更新案を出す手順。findingsの昇格確認、反映先の目安、承認後の編集
-- `workflows/release.md` — CIで何が走るか、ブランチ運用の実態、本番へのデプロイ手順
-- `workflows/testing.md` — ソースごとのテスト・静的解析・型検査の実行コマンド、テストの構成と置き場所、規約テスト、書くときの落とし穴
+- `workflows/release.md` — mainへのpushでGitHub Actionsがテスト・ビルドしてGitHub Pagesに公開する流れ、PRでのCIが無いこと、公開パス、戻し方
+- `workflows/testing.md` — テスト・型検査・lintの実行コマンド、テストの置き場所と使う道具、IndexedDB・時刻・人体図SVGの扱いなど書くときの落とし穴
 - `workflows/ui-change.md` — 画面の見た目・操作性・レスポンシブ対応を改善する手順。対象と条件の確認、読む文書、確かめ方、守ること
 
 ## glossary — 用語集
@@ -68,3 +71,12 @@
 - `templates/pr.md` — PR本文に書く内容の型と書くときの注意
 - `templates/review-result.md` — コードレビューの指摘事項を報告するときの1件ごとの項目、並び順、心構え
 - `templates/snapshot-knowledge-audit.md` — snapshots/knowledge-audit/YYYY-MM-DD.mdに保存する定期点検の結果の章立て
+
+## 外部参照 — どのソースにも属さないファイル・ディレクトリ
+
+本文では名前で指す。登録は`knowledge.config.json`の`externals`。パスはこのファイルからの相対。
+
+| 名前 | 用途 | パス |
+|---|---|---|
+| `ext:deploy-workflow` | GitHub Actionsのワークフロー。mainへのpushでテスト・ビルドしてGitHub Pagesに公開する | `../.github/workflows/deploy.yml` |
+| `ext:vite-config` | Viteの設定。公開パス（base）、PWA（vite-plugin-pwaのmanifest・Workbox）、Vitestの設定 | `../vite.config.ts` |

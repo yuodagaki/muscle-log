@@ -10,7 +10,10 @@ related:
   - architecture/aggregation
   - architecture/backup
   - architecture/body-map
+  - architecture/dates
+  - architecture/pwa
   - architecture/record
+  - architecture/storage
   - business/overview
   - glossary/index
   - workflows/index
@@ -66,9 +69,9 @@ tags:
 
 - 記録の変更（追加・編集・削除・全件置換）は、`records` と `meta` を同じ Dexie トランザクションで更新し、`revision` を増やす（`src/storage/recordsRepo.ts`・`src/storage/backup.ts` の `replaceAllRecords()`）
 - 保存前に domain の検証を通す。不正な入力は `InvalidRecordInputError` で止める（`src/storage/recordsRepo.ts` の `assertValidInput()`）
-- 日付は端末のローカル暦日の `YYYY-MM-DD` 文字列で扱い、UTC に変換して日付を決めない（`src/domain/dateUtils.ts` の `todayLocalDateString()`）。`createdAt`・`updatedAt` だけが ISO 8601（UTC）
+- 日付は端末のローカル暦日の `YYYY-MM-DD` 文字列で扱い、UTC に変換して日付を決めない（`src/domain/dateUtils.ts` の `todayLocalDateString()`）。`createdAt`・`updatedAt` だけが ISO 8601（UTC）。詳しくは `architecture/dates.md`
 - 部位は6つの固定コード（`BODY_PARTS`）。左右は分けない
-- DB スキーマ（`src/storage/db.ts`）を変えるときは、既存の `version()` を書き換えず新しい version を足す。利用者の端末に保存済みのデータがあるため
+- DB スキーマ（`src/storage/db.ts`）を変えるときは、既存の `version()` を書き換えず新しい version を足す。利用者の端末に保存済みのデータがあるため。詳しくは `architecture/storage.md`
 - 記録データを Service Worker のキャッシュや外部サービスへ送らない
 - 入力欄（特に `type="date"`・`type="number"`）を `flex-1` で横に並べるときは `min-w-0` を付ける。iPhone Safari では入力欄が中身に応じた最小幅より縮まず、隣のボタンを画面の外へ押し出すため。`type="date"` は幅の指定が効くよう `appearance-none` も付ける（`src/components/layout/DateSelector.tsx` の `DateSelector`）。jsdom のテストでは見つからないので、実機で確かめる
 
@@ -80,7 +83,9 @@ tags:
 | 人体図（部位選択・ヒートマップ） | `architecture/body-map.md` |
 | 集計とレポート | `architecture/aggregation.md` |
 | バックアップ（書き出し・取り込み） | `architecture/backup.md` |
-| PWA とオフライン | 未作成 |
+| PWA とオフライン | `architecture/pwa.md` |
+| 日付の扱い | `architecture/dates.md` |
+| IndexedDB のスキーマと変更の規約 | `architecture/storage.md` |
 
 ## 参照
 
