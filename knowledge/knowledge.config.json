@@ -13,5 +13,17 @@
       "pathPrefixes": ["src/", "public/"],
       "prDetection": "merge-commit"
     }
+  ],
+  "externals": [
+    {
+      "name": "vite-config",
+      "path": "../vite.config.ts",
+      "purpose": "Viteの設定。公開パス（base）、PWA（vite-plugin-pwaのmanifest・Workbox）、Vitestの設定"
+    },
+    {
+      "name": "deploy-workflow",
+      "path": "../.github/workflows/deploy.yml",
+      "purpose": "GitHub Actionsのワークフロー。mainへのpushでテスト・ビルドしてGitHub Pagesに公開する"
+    }
   ]
 }

@@ -8,6 +8,8 @@ summary: 新しい機能を追加するときに守る層の構造・データ�
 related:
   - workflows/index
   - architecture/overview
+  - architecture/storage
+  - workflows/testing
 
 tags:
   - workflows
@@ -29,11 +31,11 @@ tags:
 
 ## データの変更（マイグレーションなど）
 
-<!-- 例: 共有済みのマイグレーションは編集せず、新規作成で対応する -->
+IndexedDB のスキーマ（`src/storage/db.ts`）は既存の version を書き換えず、新しい version を足す。変える前にオーナーに確認する。詳しくは `architecture/storage.md`
 
 ## テスト
 
-<!-- 何をどこにテストとして書くか。実行方法は workflows/testing.md -->
+層ごとの書き方・実行方法・落とし穴は `workflows/testing.md`
 
 ## 使えるskill
 

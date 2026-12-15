@@ -4,10 +4,11 @@ title: CI・ブランチ運用の実態・デプロイ
 category: workflows
 status: draft
 
-summary: CIで何が走るか、ブランチ運用の実態、本番へのデプロイ手順
+summary: mainへのpushでGitHub Actionsがテスト・ビルドしてGitHub Pagesに公開する流れ、PRでのCIが無いこと、公開パス、戻し方
 related:
   - workflows/index
   - workflows/branch-strategy
+  - architecture/pwa
 
 tags:
   - workflows
@@ -16,20 +17,32 @@ tags:
 
 # CI・ブランチ運用の実態・デプロイ
 
-<!-- プロジェクトに合わせて埋める雛形。「こうあるべき」ではなく「実際にどうなっているか」を書く。分からないことは「不明」と書く -->
-
 ## CI
 
-<!-- どこで（GitHub Actions など）、何をきっかけに、何が走るか。CIが無いなら、品質をどう担保しているか -->
+GitHub Actions の `ext:deploy-workflow` だけがある。
+
+- きっかけ: `main` への push（PR のマージを含む）。PR を開いたときには何も走らない
+- 内容: Node 24 で `npm ci` → `npm run test -- --run` → `npm run build`（`tsc -b` を含む）→ GitHub Pages へ公開
+- lint（oxlint）は CI では走らない。手元か、Claude Code の作業終了時の検査で確かめる
+- テストかビルドが失敗したら公開されず、前の版が残る
 
 ## ブランチ運用の実態
 
-<!-- 命名規則は workflows/branch-strategy.md。ここには git の履歴から見た実態とマージの流れ（例: feature → develop → main） -->
+- 作業ブランチを `main` から切り、PR を作り、オーナーが GitHub 上で通常のマージ（マージコミット）をする
+- `main` に直接コミットしない（最初の構築のコミットを除く）
+- マージ後は、マージ済みのブランチをローカルとリモートから消す。PR がマージ済みになったことを確かめてから消す（開いている PR のブランチを消すと PR が閉じる）
+- 命名は `workflows/branch-strategy.md`
 
 ## デプロイ
 
-<!-- 手順・誰がやるか・ロールバックの方法。インフラ構成は architecture/ の文書へ -->
+- `main` にマージすれば自動で公開される。手で公開する手順は無い
+- 公開先は `https://<ユーザー>.github.io/<リポジトリ名>/`。ワークフローが `VITE_BASE_PATH` をリポジトリ名から設定する（`architecture/pwa.md`「公開パスとの関係」）
+- リポジトリの Settings → Pages → Source は「GitHub Actions」
+- 戻すとき: 問題のマージを `git revert` する PR を作ってマージする
+- 公開してもアプリを開いている端末にはすぐ反映されないことがある（`findings/pwa-update-prompt-missing.md`）
+- `ext:deploy-workflow` を変えると公開に直接影響するので、変える前にオーナーに確認する（`CLAUDE.md`「触ってはいけない場所」）
 
 ## リリース前にやること
 
 - knowledgeの定期点検（`workflows/knowledge-audit.md`）
+- 画面を変えたときは、iPhone の実機（Safari とホーム画面版）で崩れが無いか確かめる
