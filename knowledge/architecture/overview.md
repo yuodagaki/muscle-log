@@ -8,6 +8,7 @@ summary: 技術スタック、層（pages・components・hooks・storage・domai
 related:
   - README
   - architecture/aggregation
+  - architecture/backup
   - architecture/body-map
   - architecture/record
   - business/overview
@@ -78,7 +79,7 @@ tags:
 | 記録（入力・編集・削除） | `architecture/record.md` |
 | 人体図（部位選択・ヒートマップ） | `architecture/body-map.md` |
 | 集計とレポート | `architecture/aggregation.md` |
-| バックアップ（書き出し・取り込み） | 未作成 |
+| バックアップ（書き出し・取り込み） | `architecture/backup.md` |
 | PWA とオフライン | 未作成 |
 
 ## 参照

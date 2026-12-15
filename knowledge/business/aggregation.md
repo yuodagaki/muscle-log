@@ -8,6 +8,7 @@ summary: レポートの集計期間と、総回数・運動日数・1日あた�
 related:
   - business/overview
   - architecture/aggregation
+  - business/report
   - glossary/gojuon-a
   - glossary/gojuon-sa
 

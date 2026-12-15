@@ -4,7 +4,7 @@
 全文書のsummary一覧。読むべき文書を選ぶために使う。書き方・ディレクトリの意味は`README.md`を参照。
 `findings/`（未解決の疑問・問題）と`snapshots/`（時点の記録）は載せない。必要なときだけ直接開く。
 
-文書数: 39
+文書数: 42
 
 ## ルート
 
@@ -14,13 +14,16 @@
 ## business — 業務ルール
 
 - `business/aggregation.md` — レポートの集計期間と、総回数・運動日数・1日あたり平均・運動実施率・部位別比率・推移・ヒートマップ・継続カレンダーの定義
+- `business/backup.md` — JSONファイルへの書き出しと保存の確認、取り込みの検証・プレビュー・全件置換、未バックアップの表示とリマインドの業務ルール
 - `business/body-map.md` — 人体図での部位の選び方（正面・背面、テキストのボタンの併設）と、レポートのヒートマップの見せ方の業務ルール
 - `business/overview.md` — アプリの目的と設計方針、想定規模、利用者、主要機能（記録・人体図・レポート・バックアップ・PWA）の一覧
 - `business/record.md` — ホーム画面での記録の追加（入力して記録・ワンタップ）、日付の選び方、履歴の編集と削除、保存結果の伝え方の業務ルール
+- `business/report.md` — レポート画面の構成（期間の切り替え、サマリー、部位のバランス、推移、部位別累計、継続状況）と、空の状態の見せ方
 
 ## architecture — 技術的な仕組み
 
 - `architecture/aggregation.md` — 集計の関数（src/domain/aggregation.ts）の構成、レポート画面での呼び出しの流れ、丸めの位置、テストの範囲
+- `architecture/backup.md` — 書き出し（スナップショット・JSON生成・ダウンロード・保存の確認）と取り込み（検証・プレビュー・全件置換）の流れ、revisionでの未バックアップ判定、テストの範囲
 - `architecture/body-map.md` — 人体図SVGの構造（当たり判定のパス）、BodyFigureでの読み込み・イベント・配色の後付け、選択とヒートマップの2つのモード
 - `architecture/overview.md` — 技術スタック、層（pages・components・hooks・storage・domain）の責務と依存の向き、データの流れ、実装時の規約の要約
 - `architecture/record.md` — 記録の追加・編集・削除の流れ（HomePage・useRecordActions・recordsRepo）、保存ロック、検証の位置、テストの範囲
